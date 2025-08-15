@@ -1,0 +1,11 @@
+---
+- name: Destroy infra
+  hosts: localhost
+  connection: local
+  gather_facts: true
+  tasks:
+    - name: Destroy instances
+      community.docker.docker_container:
+        name: "{{ item.name }}"
+        state: absent
+      loop: "{{ molecule_yml.platforms  }}"  

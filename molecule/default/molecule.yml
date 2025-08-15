@@ -1,0 +1,40 @@
+---
+driver:
+  name: docker
+platforms:
+  - name: debian-nginx
+    image: debian
+    pre_build_image: true
+    privileged: true
+    command: /sbin/init
+    user: root
+    environment:
+      HOME: /tmp
+    tmpfs:
+      - /run
+      - /tmp
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+  - name: centos-nginx
+    image: centos:7
+    pre_build_image: true
+    privileged: true
+    command: /sbin/init
+    user: root
+    environment:
+      HOME: /tmp
+    tmpfs:
+      - /run
+      - /tmp
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+provisioner:
+  name: ansible
+  lint: |
+    yamllint .
+    ansible-lint .
+  config_options:
+    defaults:
+      remote_tmp: /tmp/.ansible/tmp
+verifier:
+  name: testinfra  

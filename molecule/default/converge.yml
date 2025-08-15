@@ -1,0 +1,7 @@
+---
+- name: Converge
+  hosts: localhost
+  become: true
+  gather_facts: true
+  roles:
+    - role: alrex-nginx  
